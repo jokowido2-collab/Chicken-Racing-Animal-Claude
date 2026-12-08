@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balap Ayam Edu – Name of Animals</title>
+<meta name="claude:search" content="Game kuis edukasi Balap Ayam untuk dua tim. Siswa menjawab 25 soal pilihan ganda bahasa Inggris tentang nama hewan (Name of Animals); jawaban benar membuat ayam maju di lintasan. Ada skor, tombol mulai, reset, dan layar penuh, ramah layar sentuh. Mirip game kelas interaktif atau kuis balapan.">
+<style>
+:root{--bg:#f4faf0;--card:#fff;--tx:#1f2937;--mut:#6b7280;--line:#d9e5d0;--track:#cfe8b8;--red:#e5484d;--blue:#3b82f6;--ok:#16a34a;--bad:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201a;--card:#1d2b24;--tx:#eef5ee;--mut:#9fb3a5;--line:#2c4035;--track:#2f5a33}}
+:root[data-theme="dark"]{--bg:#14201a;--card:#1d2b24;--tx:#eef5ee;--mut:#9fb3a5;--line:#2c4035;--track:#2f5a33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px}
+h1{font-size:clamp(18px,3.5vw,28px);margin:0}
+h1 small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.btns{display:flex;gap:8px}
+button{font:inherit;touch-action:manipulation;cursor:pointer;border:0;border-radius:14px}
+.ctl{min-height:48px;padding:0 18px;font-weight:700;color:#fff}
+#bStart{background:var(--ok)}#bReset{background:#f59e0b}#bFull{background:#6366f1}#bFace{background:#0ea5e9}body{user-select:none;-webkit-user-select:none}.flip{transform:rotate(180deg)}
+main{flex:1;padding:0 14px 10px;display:flex;flex-direction:column;gap:10px}
+.track{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+.lane{position:relative;height:78px;margin:4px 0;border-radius:12px;background:var(--track);overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 calc(4% - 2px),rgba(255,255,255,.35) calc(4% - 2px) 4%)}
+.lane .fin{position:absolute;right:0;top:0;bottom:0;width:22px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/11px 11px}
+.hen{position:absolute;top:2px;height:calc(100% - 4px);transition:left .5s ease}.hen svg{height:100%;width:auto;display:block;overflow:visible}.l1{transform-origin:58px 76px}.l2{transform-origin:70px 76px}.run .l1{animation:sw .22s infinite}.run .l2{animation:sw .22s infinite reverse}.run svg{animation:bob .22s infinite}@keyframes sw{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}@keyframes bob{50%{transform:translateY(-2px)}}
+.lane b{position:absolute;left:8px;top:2px;font-size:11px;color:#1f2937}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:var(--card);border:3px solid var(--c);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.top .nm{color:var(--c);font-size:clamp(15px,2.4vw,22px)}
+.score{font-size:clamp(16px,2.6vw,24px)}
+.q{text-align:center;min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.emo{font-size:clamp(44px,8vw,72px);line-height:1.1}
+.qt{font-size:clamp(15px,2.2vw,20px);font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{min-height:60px;font-size:clamp(16px,2.4vw,22px);font-weight:700;background:var(--bg);color:var(--tx);border:2px solid var(--line)}
+.opt:active{transform:scale(.97)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.prog{font-size:12px;color:var(--mut);text-align:center}
+footer{text-align:center;padding:10px;font-size:13px;font-weight:600;color:var(--mut)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#ov.on{display:flex}
+#ov div{background:var(--card);border-radius:22px;padding:24px;max-width:420px;width:100%;text-align:center}
+#ov h2{margin:0 0 6px;font-size:28px}
+#ov button{margin-top:14px;min-height:52px;padding:0 24px;background:var(--ok);color:#fff;font-weight:700}
+@media (max-width:640px),(max-height:500px){html,body{height:100%}body{height:100dvh;min-height:0;overflow:hidden}header{padding:6px 8px;gap:4px}h1{font-size:16px}h1 small,.t,.prog,.lane b{display:none}.ctl{min-height:44px;padding:0 12px;font-size:14px}main{padding:0 8px 2px;gap:6px;min-height:0}.track{padding:3px 6px;border-radius:12px}.lane{height:42px;margin:2px 0}.panels{grid-template-columns:1fr;grid-template-rows:1fr 1fr;flex:1;min-height:0;gap:6px}.panel{padding:6px 8px;gap:4px;min-height:0;border-width:2px;border-radius:14px}.q{min-height:0;flex-direction:row;gap:10px;align-items:center}.emo{font-size:40px}.qt{font-size:14px;text-align:left}.opts{flex:1;min-height:0}.opt{min-height:0;height:100%;font-size:17px;padding:0 4px}footer{padding:3px;font-size:11px}}@media (max-height:500px) and (orientation:landscape){.panels{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.q{flex-direction:column;gap:0}.emo{font-size:34px}.qt{text-align:center;font-size:13px}.lane{height:34px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🐔 Balap Ayam Edu<small>Bahasa Inggris · Name of Animals · 25 soal</small></h1>
+<div class="btns"><button class="ctl" id="bStart">▶ Mulai</button><button class="ctl" id="bReset">↺ Reset</button><button class="ctl" id="bFace">↕<span class="t"> Berhadapan</span></button><button class="ctl" id="bFull">⛶<span class="t"> Layar Penuh</span></button></div>
+</header>
+<main>
+<div class="track" id="track"></div>
+<div class="panels" id="panels"></div>
+</main>
+<footer>Created by Joko W © GMES English Jogja</footer>
+<div id="ov"><div><h2 id="ovT"></h2><p id="ovP"></p><button id="ovB">Main Lagi</button></div></div>
+<script>
+const W=[["Kucing","Cat","🐱"],["Anjing","Dog","🐶"],["Kuda","Horse","🐴"],["Sapi","Cow","🐮"],["Kambing","Goat","🐐"],["Domba","Sheep","🐑"],["Babi","Pig","🐷"],["Ayam","Chicken","🐔"],["Bebek","Duck","🦆"],["Burung","Bird","🐦"],["Ikan","Fish","🐟"],["Kelinci","Rabbit","🐰"],["Tikus","Mouse","🐭"],["Monyet","Monkey","🐵"],["Gajah","Elephant","🐘"],["Singa","Lion","🦁"],["Harimau","Tiger","🐯"],["Beruang","Bear","🐻"],["Jerapah","Giraffe","🦒"],["Katak","Frog","🐸"],["Ular","Snake","🐍"],["Kura-kura","Turtle","🐢"],["Lebah","Bee","🐝"],["Kupu-kupu","Butterfly","🦋"],["Buaya","Crocodile","🐊"]];
+const TM=[{n:"Tim Merah",c:"var(--red)"},{n:"Tim Biru",c:"var(--blue)"}];
+const N=W.length;
+let S=[],running=false,face=false;
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function hen(k){const c=TM[k].c,L=(x)=>`<ellipse cx='${x}' cy='76' rx='9' ry='8' fill='#8a3a10'/><path d='M${x}78V104' stroke='#e0b030' stroke-width='5' stroke-linecap='round' fill='none'/><path d='M${x-2.5}86h5M${x-2.5}92h5M${x-2.5}98h5' stroke='#a47a10' stroke-width='1.2'/><path d='M${x+2}90l4 2' stroke='#c9961c' stroke-width='2.5' stroke-linecap='round'/><path d='M${x}104L${x-12}110M${x}104L${x+1}112M${x}104L${x+13}110M${x}104L${x-8}99' stroke='#e0b030' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/>`;
+ return `<svg viewBox='0 0 112 118' xmlns='http://www.w3.org/2000/svg'><defs><radialGradient id='b${k}' cx='.4' cy='.35' r='.8'><stop offset='0' stop-color='#e8873a'/><stop offset='.6' stop-color='#b5541c'/><stop offset='1' stop-color='#6b2a0f'/></radialGradient><linearGradient id='t${k}' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2f8f6b'/><stop offset='.5' stop-color='#14503c'/><stop offset='1' stop-color='#0a241b'/></linearGradient><linearGradient id='h${k}' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fbbf24'/><stop offset='1' stop-color='#c2610c'/></linearGradient><linearGradient id='w${k}' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#a3410f'/><stop offset='1' stop-color='#5a220a'/></linearGradient></defs><ellipse cx='62' cy='114' rx='32' ry='3.5' fill='rgba(0,0,0,.22)'/><g class='l1'>${L(58)}</g><g class='l2'>${L(70)}</g><g fill='url(#t${k})'><path d='M32 50C14 48 6 30 10 12C20 22 30 32 38 42Z'/><path d='M32 54C10 56 0 40 2 24C14 32 26 42 36 48Z'/><path d='M32 46C20 38 18 22 26 8C32 20 38 32 42 40Z'/></g><path d='M30 52C30 36 48 30 66 34C80 37 88 46 86 58C84 72 68 80 52 78C38 76 30 66 30 52Z' fill='url(#b${k})'/><ellipse cx='72' cy='58' rx='10' ry='14' fill='#f0a24a' opacity='.35'/><path d='M64 34C74 42 74 58 62 72' stroke='${c}' stroke-width='5' fill='none' style='stroke:${c}'/><path d='M40 50C50 42 68 42 78 52C70 66 52 68 40 58Z' fill='url(#w${k})'/><path d='M46 52C54 50 64 52 72 54M44 57C54 56 62 58 70 59M48 62C54 62 60 63 64 63' stroke='rgba(0,0,0,.35)' stroke-width='1.2' fill='none'/><path d='M62 38C66 26 74 22 82 26C85 36 85 44 80 50C72 50 66 46 62 38Z' fill='url(#h${k})'/><path d='M66 36L70 46M72 32L75 44M78 30L80 42' stroke='#92400e' stroke-width='1' opacity='.5'/><ellipse cx='87' cy='25' rx='10' ry='11' fill='#b45309'/><ellipse cx='92' cy='26' rx='6' ry='7' fill='#dc2626'/><path d='M80 17C78 9 82 4 85 9C86 3 91 3 91 10C94 6 98 9 96 15C91 18 84 19 80 17Z' fill='#dc2626' stroke='#991b1b' stroke-width='1'/><path d='M96 22L109 27L96 31Z' fill='#f5a524'/><path d='M96 27L109 27' stroke='#b45309' stroke-width='1'/><path d='M94 33C99 38 97 46 92 45C90 40 91 36 94 33Z' fill='#ef4444'/><circle cx='91' cy='22' r='3' fill='#fde68a'/><circle cx='91.5' cy='22' r='2' fill='#111'/><circle cx='92' cy='21.3' r='.7' fill='#fff'/></svg>`}
+function build(){
+ $("track").innerHTML=TM.map((t,i)=>`<div class="lane"><b>${t.n}</b><div class="fin"></div><div class="hen" id="hen${i}" style="left:2px">${hen(i)}</div></div>`).join("");
+ $("panels").innerHTML=TM.map((t,i)=>`<section class="panel${i==0&&face?' flip':''}" style="--c:${t.c}"><div class="top"><span class="nm">${t.n}</span><span class="score">Skor: <span id="sc${i}">0</span></span></div>
+ <div class="q"><div class="emo" id="em${i}">🐾</div><div class="qt" id="qt${i}">Tekan MULAI untuk bermain</div></div>
+ <div class="opts" id="op${i}"></div><div class="prog" id="pg${i}">Soal 0 / ${N}</div></section>`).join("");
+}
+function reset(){
+ running=false;
+ S=TM.map(()=>({i:0,score:0,done:false,lock:false,order:shuf(W),t:0}));
+ build();
+ $("ov").classList.remove("on");
+ $("bStart").textContent="▶ Mulai";
+}
+function setHen(k){
+ const h=$("hen"+k),w=h.parentElement.clientWidth-h.offsetWidth-24;
+ h.style.left=(2+w*S[k].score/4/N)+"px";
+ h.classList.add("run");clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove("run"),550);
+}
+function show(k){
+ const s=S[k];
+ if(s.i>=N){s.done=true;s.t=Date.now();$("em"+k).textContent="🏁";$("qt"+k).textContent="Selesai! Menunggu tim lain...";$("op"+k).innerHTML="";$("pg"+k).textContent=`Soal ${N} / ${N}`;check();return}
+ const q=s.order[s.i];
+ const opts=shuf([q[1],...shuf(W.filter(x=>x!==q)).slice(0,3).map(x=>x[1])]);
+ $("em"+k).textContent=q[2];
+ $("qt"+k).textContent=`Apa bahasa Inggris dari "${q[0]}"?`;
+ $("pg"+k).textContent=`Soal ${s.i+1} / ${N}`;
+ $("op"+k).innerHTML=opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("");
+ s.lock=false;
+}
+function answer(k,btn){
+ const s=S[k];
+ if(!running||s.lock||s.done)return;
+ s.lock=true;
+ const q=s.order[s.i],ok=btn.dataset.o===q[1];
+ btn.classList.add(ok?"ok":"bad");
+ if(!ok)[...$("op"+k).children].forEach(b=>{if(b.dataset.o===q[1])b.classList.add("ok")});
+ if(ok){s.score+=4;$("sc"+k).textContent=s.score;setHen(k)}
+ setTimeout(()=>{if(!running)return;s.i++;show(k)},ok?600:1100);
+}
+function check(){
+ if(!S.every(s=>s.done))return;
+ running=false;
+ const [a,b]=S;
+ let t,p=`Skor ${TM[0].n}: ${a.score} · Skor ${TM[1].n}: ${b.score}`;
+ if(a.score!==b.score)t="🏆 "+TM[a.score>b.score?0:1].n+" Menang!";
+ else if(a.t!==b.t)t="🏆 "+TM[a.t<b.t?0:1].n+" Menang! (lebih cepat)";
+ else t="🤝 Seri!";
+ $("ovT").textContent=t;$("ovP").textContent=p;$("ov").classList.add("on");
+}
+function start(){
+ reset();running=true;
+ $("bStart").textContent="⏳ Berjalan";
+ TM.forEach((_,k)=>show(k));
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".opt");
+ if(b){const k=+b.parentElement.id.slice(2);answer(k,b)}
+});
+$("bStart").onclick=start;
+$("bReset").onclick=reset;
+$("bFace").onclick=()=>{face=!face;document.querySelector(".panel").classList.toggle("flip",face)};
+$("ovB").onclick=start;
+$("bFull").onclick=()=>{
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  else{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}
+ }catch(err){alert&&0}
+};
+window.addEventListener("resize",()=>{if(S.length)S.forEach((_,k)=>setHen(k))});
+reset();
+</script>
+</body>
+</html>
